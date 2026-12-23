@@ -84,7 +84,7 @@ export function DayStrip({
             >
               <span className={`caps ${on ? 'text-ink' : none ? '' : 'text-ink-muted'}`}>{wk.format(day)}</span>
               <span className="tnum text-[22px] leading-tight">{day.getDate()}</span>
-              <span className={`text-[12px] ${on ? 'text-ink' : none ? '' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
+              <span className={`text-[13px] ${on ? 'text-ink' : none ? '' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
             </button>
           )
         })}
