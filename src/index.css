@@ -120,6 +120,7 @@ html.dash {
   .bk-title { @apply text-[44px] sm:text-[60px] lg:text-[72px]; }
   .bk-intro { @apply mt-4 text-[17px] text-ink sm:text-[18px]; }
   .bk-card { @apply sheet rounded-[20px] bg-paper p-5 sm:p-8 lg:p-10; }
+  #book-title + p { text-wrap: pretty; }
   .bk-steps { @apply mb-7 grid grid-cols-3 gap-2 sm:mb-9 sm:gap-3; }
   .bk-step { @apply border-b-4 border-line; }
   .bk-step.is-current { @apply border-primary; }
