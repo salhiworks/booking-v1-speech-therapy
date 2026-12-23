@@ -101,7 +101,7 @@ html.dash {
   /* The booking flow. Restyle it here (and in Booking.tsx where the layout itself should change). */
   /* The hero as a double-page spread: the fold runs down the middle, through the paper and the water. */
   .spread { min-height: min(calc(100svh - 72px), 820px); }
-  .fold { @apply pointer-events-none absolute inset-y-0 left-1/2 w-12 -translate-x-1/2; background: linear-gradient(90deg, rgb(var(--ink) / 0.05) 50%, rgb(var(--ink) / 0.1) 50%); }
+  .fold { @apply pointer-events-none absolute inset-y-0 left-1/2 w-20 -translate-x-1/2; background: linear-gradient(90deg, transparent, rgb(var(--ink) / 0.07) 50%, rgb(var(--ink) / 0.16) 50%, transparent); }
 
   /* Sound cards. The letter is sized by its own card, so it fills it at every width. */
   .sound-card { @apply relative isolate aspect-square overflow-hidden rounded-[20px] text-ink; container-type: inline-size; }
@@ -127,7 +127,7 @@ html.dash {
   .bk-step-no { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-tint text-[14px] font-bold text-ink; }
   .bk-step.is-current .bk-step-no { @apply bg-primary text-on-primary; }
   .bk-step-no.is-done { @apply bg-ok-soft text-ok-ink; }
-  .bk-step-title { @apply text-[28px] sm:text-[34px]; }
+  .bk-step-title { @apply text-balance text-[28px] sm:text-[34px]; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2; }
   /* An odd number of sessions: the first one takes the whole row, so no gap is left at the end. */
   .bk-choices > :first-child:nth-last-child(odd) { @apply sm:col-span-2; }

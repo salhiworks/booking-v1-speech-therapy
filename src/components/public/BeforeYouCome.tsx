@@ -42,12 +42,12 @@ export function BeforeYouCome() {
           {PAGES.map((p, i) => (
             <li
               key={p.title}
-              className={`relative flex flex-col p-6 pb-5 sm:min-h-[17rem] sm:p-8 sm:pb-6 lg:min-h-[21rem] ${i > 0 ? 'border-t border-line sm:border-t-0' : ''} ${i > 1 ? 'sm:border-t lg:border-t-0' : ''} ${i % 2 ? 'sm:border-l' : ''} ${i === 2 ? 'lg:border-l' : ''} sm:border-line`}
+              className={`relative flex flex-col p-6 sm:min-h-[17rem] sm:p-8 sm:pb-6 lg:min-h-[21rem] ${i > 0 ? 'border-t border-line sm:border-t-0' : ''} ${i > 1 ? 'sm:border-t lg:border-t-0' : ''} ${i % 2 ? 'sm:border-l' : ''} ${i === 2 ? 'lg:border-l' : ''} sm:border-line`}
             >
-              <h3 className="text-[26px] sm:text-[28px]">{p.title}</h3>
-              <p className="mt-3 text-[17px] leading-[1.55] text-ink-muted">{p.body}</p>
+              <h3 className="text-balance text-[26px] sm:text-[28px]">{p.title}</h3>
+              <p className="mt-3 text-pretty text-[17px] leading-[1.55] text-ink-muted max-sm:pr-9">{p.body}</p>
               {/* The page number, in the outer corner as in a printed book. */}
-              <p className={`mt-auto pt-5 font-display text-[22px] font-medium leading-none ${i % 2 ? 'sm:text-right' : ''}`} aria-hidden="true">
+              <p className={`font-display text-[22px] font-medium leading-none max-sm:absolute max-sm:bottom-6 max-sm:right-6 sm:mt-auto sm:pt-5 ${i % 2 ? 'sm:text-right' : ''}`} aria-hidden="true">
                 {i + 1}
               </p>
               {/* The fold in the middle of the book, between pages 2 and 3. */}

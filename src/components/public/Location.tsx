@@ -62,7 +62,7 @@ export function Location() {
               </svg>
               {address && (
                 <>
-                  <p className="text-balance break-words font-display text-[30px] font-medium leading-[1.15] sm:text-[34px] lg:text-[36px]"><AddressLines address={address} /></p>
+                  <p className="text-balance break-words font-display text-[clamp(22px,6.9vw,30px)] font-medium leading-[1.15] sm:text-[34px] lg:text-[36px]"><AddressLines address={address} /></p>
                   <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-[44px] items-center self-start font-bold text-ink underline decoration-2 underline-offset-4 hover:no-underline">
                     Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                   </a>

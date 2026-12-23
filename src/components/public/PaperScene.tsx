@@ -5,7 +5,7 @@ export function PaperBoat({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 600 440" className={className} aria-hidden="true" focusable="false">
       <path className="fill-paper" d="M302 14 304 352 128 352Z" />
-      <path className="fill-sunflower" d="M302 14 478 352 304 352Z" />
+      <path className="fill-primary-tint" d="M302 14 478 352 304 352Z" />
       <path className="fill-tomato" d="M16 204 304 320 304 440 122 440Z" />
       <path className="fill-tomato-fold" d="M586 196 304 320 304 440 486 440Z" />
     </svg>
@@ -16,7 +16,7 @@ export function PaperBoat({ className = '' }: { className?: string }) {
 export function PaperSun({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 200 200" className={className} aria-hidden="true" focusable="false">
-      <path d="M197.8 111.4Q196.3 129.8 186.3 145.1Q176.4 160.5 163.4 173.2Q150.5 185.8 133.4 192.8Q116.3 199.7 98.1 197.7Q79.8 195.7 62.9 189.4Q45.9 183.1 33.6 169.9Q21.3 156.7 11.9 141Q2.5 125.4 2.8 107.1Q3.2 88.8 7.6 71.2Q11.9 53.6 22.8 38.7Q33.7 23.8 50.2 15.9Q66.8 8 84.5 4.4Q102.3 0.8 119.7 5.6Q137.1 10.4 153.3 18.7Q169.6 27.1 178.9 42.8Q188.2 58.6 193.8 75.8Q199.4 93.1 197.8 111.4Z" />
+      <path d="M196.9 95.6Q198.4 114.9 191.3 132.8Q184.2 150.8 171.7 165.6Q159.3 180.4 141.5 188.1Q123.7 195.8 104.4 197.2Q85.1 198.6 67.2 191.3Q49.3 184 34.7 171.4Q20.2 158.9 11.8 141.4Q3.4 123.9 3.1 104.6Q2.8 85.3 8.6 66.9Q14.5 48.4 27.9 34.5Q41.4 20.6 58.7 11.9Q76 3.2 95.4 3.1Q114.7 3 132.9 9Q151.2 15.1 165.7 28Q180.1 40.9 187.8 58.7Q195.4 76.4 196.9 95.6Z" />
     </svg>
   )
 }

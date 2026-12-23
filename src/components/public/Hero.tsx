@@ -34,11 +34,11 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
             <span className="block">for children </span>
             <span className="block">and for adults</span>
           </h1>
-          <p className="mt-5 max-w-[34rem] text-[17px] leading-[1.5] text-ink-muted sm:text-[20px]">
+          <p className="mt-5 max-w-[34rem] text-pretty text-[17px] leading-[1.5] text-ink-muted sm:text-[20px]">
             {first ? (
               <>
-                Book a session online. Not sure which one? Start with {first.name}: {first.duration_minutes} min
-                {fee ? `, ${fee.charAt(0) === 'N' ? 'no charge' : fee}` : ''}.
+                Book a session online. Not sure which one? Start with {first.name}: {first.duration_minutes}&nbsp;min
+                {fee ? `, ${Number(first.price) === 0 ? 'no\u00a0charge' : fee}` : ''}.
               </>
             ) : (
               'See each session with its length and price, then ask for a time online.'
@@ -73,18 +73,24 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
 
       {/* The picture */}
       <div className="relative h-[300px] bg-sky sm:h-[440px] lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-0 lg:h-auto lg:bg-transparent" aria-hidden="true">
-        <PaperSun className="absolute bottom-[60px] left-1/2 w-[290px] -translate-x-[68%] fill-sunflower sm:bottom-[70px] sm:w-[430px] lg:bottom-[60px] lg:left-[47%] lg:w-[min(80%,66svh,600px)] lg:-translate-x-1/2" />
-        <PaperWater className="bottom-[70px] fill-sky-fold lg:bottom-[104px]" height={80} step={260} swell={24} shift={90} />
+        <PaperSun className="absolute bottom-[64px] left-1/2 w-[262px] -translate-x-[66%] fill-sunflower sm:bottom-[80px] sm:w-[400px] lg:bottom-[60px] lg:left-[47%] lg:w-[min(80%,66svh,600px)] lg:-translate-x-1/2" />
+        <PaperWater className="bottom-[-30px] fill-sky-fold lg:bottom-[24px]" height={160} step={260} swell={24} shift={90} />
         <PaperBoat className="absolute bottom-[34px] left-1/2 w-[270px] -translate-x-[42%] sm:bottom-[38px] sm:w-[430px] lg:bottom-[62px] lg:left-[55%] lg:w-[min(72%,60svh,560px)] lg:-translate-x-1/2" />
       </div>
 
-      {/* One strip of water across both pages; it carries today’s hours and the address. */}
+      {/* One strip of water across both pages: today’s hours on the left one, the address on the right one. */}
       <div className="on-sea relative z-10 -mt-[62px] text-on-primary lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
-        <PaperWater className="bottom-0 fill-primary" height={132} step={230} swell={26} />
-        <div className="wrap relative flex min-h-[132px] flex-col justify-end gap-x-8 pb-5 pt-12 text-[16px] sm:flex-row sm:flex-wrap sm:items-end sm:justify-start lg:min-h-[124px]">
-          {status && <p className="flex min-h-[44px] items-center font-bold">{status}</p>}
+        <PaperWater className="top-0 fill-primary" height={40} step={230} swell={26} />
+        <div className="absolute inset-x-0 bottom-0 top-[38px] bg-primary" aria-hidden="true" />
+        <div className="wrap relative flex min-h-[132px] flex-col justify-end gap-x-10 pb-5 pt-14 text-[16px] sm:flex-row sm:flex-wrap sm:items-end sm:justify-start lg:grid lg:grid-cols-2 lg:gap-0">
+          <p className="flex min-h-[44px] items-center font-bold">{status}</p>
           {address && (
-            <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center underline decoration-on-primary/50 underline-offset-4 hover:decoration-on-primary">
+            <a
+              href={mapsHref(address)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center self-start underline decoration-on-primary/60 underline-offset-4 hover:decoration-on-primary lg:ml-14 lg:justify-self-start"
+            >
               {address}
               <span className="sr-only"> (opens Google Maps in a new tab)</span>
             </a>

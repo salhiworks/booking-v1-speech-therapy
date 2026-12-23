@@ -29,7 +29,7 @@ export function Services({ audience, onAudience }: { audience: Audience; onAudie
       <div className="wrap py-16 sm:py-20 lg:py-28">
         <div className="flex flex-col gap-x-10 gap-y-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="services-title" tabIndex={-1} className="text-[clamp(38px,11vw,44px)] outline-none sm:text-[60px] lg:text-[64px]">
+            <h2 id="services-title" tabIndex={-1} className="text-balance text-[clamp(38px,11vw,44px)] outline-none sm:text-[60px] lg:text-[64px]">
               Who is the session for?
             </h2>
             <p className="mt-3 text-balance text-[17px] text-ink-muted sm:text-[18px]">
@@ -64,7 +64,7 @@ export function Services({ audience, onAudience }: { audience: Audience; onAudie
         ) : (
           <>
             {fits.length > 0 && <Sessions title={`Sessions for ${AUDIENCE_LABEL[audience]}`} list={fits} />}
-            {others.length > 0 && <Sessions title={fits.length ? `Only for ${AUDIENCE_LABEL[other]}` : `Sessions for ${AUDIENCE_LABEL[other]}`} list={others} quiet={fits.length > 0} />}
+            {others.length > 0 && <Sessions title={fits.length ? `For ${AUDIENCE_LABEL[other]}` : `Sessions for ${AUDIENCE_LABEL[other]}`} list={others} quiet={fits.length > 0} />}
           </>
         )}
       </div>
@@ -91,7 +91,7 @@ function Sessions({ title, list, quiet = false }: { title: string; list: Service
                   <h4 className="break-words text-[23px] sm:text-[28px]">
                     <ServiceName name={s.name} />
                   </h4>
-                  {s.description && <p className="mt-2 max-w-[40rem] text-[16px] leading-[1.5] text-ink-muted sm:text-[17px]">{s.description}</p>}
+                  {s.description && <p className="mt-2 max-w-[40rem] text-pretty text-[16px] leading-[1.5] text-ink-muted sm:text-[17px]">{s.description}</p>}
                   <p className="mt-3 flex items-center gap-2 text-[15px] font-semibold">
                     <FitShape fit={fit} className="h-[18px] w-[18px]" />
                     {fitLabel(s)}

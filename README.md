@@ -79,6 +79,8 @@ The database is the source of truth; the website follows the same rules.
 | Colors | the tokens at the top of `src/index.css` (`:root` for the website, `html.dash` for the dashboard) |
 | Fonts | `tailwind.config.js` and `index.html` |
 | Currency, locale, how many days can be booked | `src/config.ts` |
+| The five sound cards and their words | `src/components/public/SoundCards.tsx` |
+| Who a session is for | The session’s name: “Child”, “Kids”, “Teen” or “Parent” shows it for a child, “Adult” for an adult, neither shows it for both (`src/lib/audience.ts`) |
 | “The first visit” and the page copy | `src/components/public/BeforeYouCome.tsx` and `src/components/public/*` |
 
 Keep the copy honest:
