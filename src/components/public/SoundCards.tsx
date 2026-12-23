@@ -14,11 +14,11 @@ interface Sound {
 
 /** Change a sound or its two example words here. Mark the sound in the word with [ ]. */
 const SOUNDS: Sound[] = [
-  { sound: 's', child: '[s]un', adult: '[s]entence', card: 'bg-sunflower', paper: 'fill-paper', turn: 'rotate(74deg) scale(1.04)', shape: 'M180.1 75.5Q181.5 91.3 172.9 105.3Q164.3 119.2 150.9 129.9Q137.6 140.6 119.8 144.8Q102 149.1 84.3 145Q66.6 140.9 51.8 131.8Q37 122.7 29.2 108.5Q21.3 94.3 19.9 78.5Q18.5 62.7 27.1 48.7Q35.7 34.8 49.1 24.1Q62.4 13.4 80.2 9.2Q98 4.9 115.7 9Q133.4 13.1 148.2 22.2Q163 31.3 170.8 45.5Q178.7 59.7 180.1 75.5Z' },
+  { sound: 's', child: '[s]un', adult: '[s]entence', card: 'bg-sunflower', paper: 'fill-paper', turn: 'rotate(100deg) scale(0.88)', shape: 'M180.1 75.5Q181.5 91.3 172.9 105.3Q164.3 119.2 150.9 129.9Q137.6 140.6 119.8 144.8Q102 149.1 84.3 145Q66.6 140.9 51.8 131.8Q37 122.7 29.2 108.5Q21.3 94.3 19.9 78.5Q18.5 62.7 27.1 48.7Q35.7 34.8 49.1 24.1Q62.4 13.4 80.2 9.2Q98 4.9 115.7 9Q133.4 13.1 148.2 22.2Q163 31.3 170.8 45.5Q178.7 59.7 180.1 75.5Z' },
   { sound: 'r', child: '[r]ain', adult: '[r]ecipe', card: 'bg-tomato', paper: 'fill-sunflower', turn: 'scaleX(-1)', shape: 'M-40 240V104C6 52 58 34 104 40S196 80 240 150V240Z' },
-  { sound: 'th', child: '[th]umb', adult: '[Th]ursday', card: 'bg-sky', paper: 'fill-paper', turn: 'scaleY(-1) translateY(26%)', shape: 'M10 32 190 14 184 132 20 146Z' },
-  { sound: 'k', child: '[k]ite', adult: '[k]itchen', card: 'bg-sunflower', paper: 'fill-tomato', turn: 'rotate(90deg) translate(-9%, 0)', shape: 'M104 -14 188 70 100 156 12 68Z' },
-  { sound: 'l', child: '[l]eaf', adult: '[l]ibrary', card: 'bg-tomato', paper: 'fill-sky', turn: 'rotate(90deg) translate(-10%, 0)', shape: 'M58 -10 146 -10 140 210 50 210Z' },
+  { sound: 'th', child: '[th]umb', adult: '[Th]ursday', card: 'bg-sky', paper: 'fill-paper', turn: 'scaleY(-1)', shape: 'M10 32 190 14 184 132 20 146Z' },
+  { sound: 'k', child: '[k]ite', adult: '[k]itchen', card: 'bg-sunflower', paper: 'fill-tomato', turn: 'rotate(45deg)', shape: 'M104 -14 188 70 100 156 12 68Z' },
+  { sound: 'l', child: '[l]eaf', adult: '[l]ibrary', card: 'bg-tomato', paper: 'fill-sky', turn: 'rotate(90deg)', shape: 'M65 -200H151L135 400H43Z' },
 ]
 
 function Marked({ word }: { word: string }) {

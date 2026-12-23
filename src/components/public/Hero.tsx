@@ -28,7 +28,7 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
       <div className="absolute inset-y-0 left-1/2 right-0 hidden bg-sky lg:block" aria-hidden="true" />
 
       <div className="wrap relative z-10 grid grid-cols-1 flex-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center pb-10 pt-9 sm:pb-14 sm:pt-14 lg:pb-[9.5rem] lg:pr-6 lg:pt-10">
+        <div className="flex flex-col justify-center pb-10 pt-9 sm:pb-14 sm:pt-14 lg:pb-[13rem] lg:pr-6 lg:pt-6">
           <h1 id="hero-title" className="text-[clamp(38px,12.6vw,88px)] leading-[1] tracking-[-0.01em] lg:text-[clamp(54px,5.5vw,80px)]">
             <span className="block">Speech therapy </span>
             <span className="block">for children </span>
@@ -44,7 +44,7 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
               'See each session with its length and price, then ask for a time online.'
             )}
           </p>
-          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
             <a
               href="#book"
               onClick={(e) => {
@@ -53,7 +53,7 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
                 e.preventDefault()
                 scrollThenFocus(book, document.getElementById('book-title'))
               }}
-              className="btn-primary h-14 px-8 text-[18px]"
+              className="btn-primary h-14 whitespace-nowrap px-8 text-[18px]"
             >
               Book a session
             </a>
@@ -89,7 +89,7 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
               href={mapsHref(address)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[44px] items-center self-start underline decoration-on-primary/60 underline-offset-4 hover:decoration-on-primary lg:ml-14 lg:justify-self-start"
+              className="inline-flex min-h-[44px] items-center self-start underline decoration-on-primary/60 sm:self-auto underline-offset-4 hover:decoration-on-primary lg:ml-14 lg:justify-self-start"
             >
               {address}
               <span className="sr-only"> (opens Google Maps in a new tab)</span>

@@ -34,7 +34,7 @@ export function BeforeYouCome() {
             height={1200}
             loading="lazy"
             decoding="async"
-            className="-mb-6 mt-8 aspect-[4/3] w-full rounded-[20px] object-cover md:-mb-10 md:mt-0 md:aspect-[5/4]"
+            className="-mb-6 ml-4 mt-8 aspect-[4/3] w-[calc(100%-2rem)] rounded-[20px] object-cover md:-mb-10 md:ml-0 md:mt-0 md:aspect-[5/4]"
           />
         </div>
 
@@ -51,7 +51,7 @@ export function BeforeYouCome() {
                 {i + 1}
               </p>
               {/* The fold in the middle of the book, between pages 2 and 3. */}
-              {(i === 1 || i === 2) && <span className={`absolute inset-y-0 hidden w-5 bg-ink/[0.045] lg:block ${i === 1 ? 'right-0' : 'left-0'}`} aria-hidden="true" />}
+              {i === 1 && <span className="fold !left-full hidden lg:block" aria-hidden="true" />}
             </li>
           ))}
         </ol>

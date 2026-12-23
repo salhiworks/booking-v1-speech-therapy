@@ -14,6 +14,6 @@ export const images = {
   letters: {
     src: asset('/images/letters.webp'),
     srcSet: `${asset('/images/letters-640.webp')} 640w, ${asset('/images/letters.webp')} 1200w`,
-    alt: 'A pile of painted wooden letters in blue, orange, pink and yellow',
+    alt: 'A pile of painted wooden letters and numbers in blue, orange, pink and yellow',
   },
 } satisfies Record<string, SiteImage>

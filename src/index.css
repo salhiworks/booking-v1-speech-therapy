@@ -105,7 +105,7 @@ html.dash {
 
   /* Sound cards. The letter is sized by its own card, so it fills it at every width. */
   .sound-card { @apply relative isolate aspect-square overflow-hidden rounded-[20px] text-ink; container-type: inline-size; }
-  .sound-paper { @apply absolute inset-0 -z-10 h-full w-full transition-transform duration-500 ease-out; transform-origin: 50% 50%; }
+  .sound-paper { @apply absolute inset-0 -z-10 h-full w-full transition-transform duration-500 ease-out; overflow: visible; transform-origin: 50% 39%; }
   .sound-letter { @apply absolute inset-x-0 top-0 flex h-[78%] items-center justify-center font-display font-medium leading-none; font-size: 66cqw; }
   .sound-letter.is-pair { font-size: 54cqw; }
   .sound-word { @apply absolute inset-x-0 bottom-0 pb-[7%] text-center font-display font-medium leading-tight; font-size: clamp(17px, 13cqw, 30px); }

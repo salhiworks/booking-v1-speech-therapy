@@ -37,7 +37,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden shrink-0 items-center gap-1 whitespace-nowrap lg:flex">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className="inline-flex min-h-[44px] items-center rounded-[12px] px-3.5 text-[16px] font-semibold text-ink underline-offset-[6px] hover:underline hover:decoration-2">
               {l.label}
@@ -54,7 +54,7 @@ export function SiteHeader() {
               <Phone size={19} aria-hidden="true" />
             </a>
           )}
-          <a href="#book" className="btn-primary hidden px-4 sm:inline-flex">
+          <a href="#book" className="btn-primary hidden whitespace-nowrap px-4 sm:inline-flex">
             Book a session
           </a>
           <button

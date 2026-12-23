@@ -83,12 +83,12 @@ function Sessions({ title, list, quiet = false }: { title: string; list: Service
           return (
             <li key={s.id} className="grid grid-cols-[4.75rem_minmax(0,1fr)] overflow-hidden rounded-[20px] border border-line bg-paper sm:grid-cols-[8.5rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1fr)]">
               <p className={`tnum flex flex-col justify-center pl-4 font-display font-medium leading-none sm:pl-6 lg:pl-8 ${EDGE[fit]}`} style={{ clipPath: CUTS[i % CUTS.length] }}>
-                <span className="text-[34px] sm:text-[56px]">{s.duration_minutes}</span>
+                <span className={`sm:text-[56px] ${s.duration_minutes > 99 ? 'text-[28px]' : 'text-[34px]'}`}>{s.duration_minutes}</span>
                 <span className="mt-1 text-[16px] sm:text-[20px]">min</span>
               </p>
               <div className="grid grid-cols-1 gap-x-8 gap-y-4 p-5 pl-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:px-8 lg:py-7">
                 <div className="min-w-0">
-                  <h4 className="break-words text-[23px] sm:text-[28px]">
+                  <h4 className="break-words text-[23px] max-sm:[&_*]:!whitespace-normal sm:text-[28px]">
                     <ServiceName name={s.name} />
                   </h4>
                   {s.description && <p className="mt-2 max-w-[40rem] text-pretty text-[16px] leading-[1.5] text-ink-muted sm:text-[17px]">{s.description}</p>}
@@ -97,9 +97,9 @@ function Sessions({ title, list, quiet = false }: { title: string; list: Service
                     {fitLabel(s)}
                   </p>
                 </div>
-                <div className="flex items-center justify-between gap-5 md:justify-end">
-                  <p className="tnum whitespace-nowrap font-display text-[24px] font-medium leading-none sm:text-[30px] md:text-right">{formatFee(s.price) ?? <span className="text-[17px]">Price on request</span>}</p>
-                  <button type="button" onClick={() => requestBooking({ serviceId: s.id })} className="btn-primary h-12 min-w-[6rem] px-6 lg:h-[52px] lg:min-w-[7rem]" aria-label={`Book ${s.name}`}>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-4 md:flex-nowrap md:justify-end md:gap-x-5">
+                  <p className="tnum whitespace-nowrap font-display text-[24px] font-medium leading-none sm:text-[30px] md:text-right">{formatFee(s.price) ?? <span className="text-[16px] sm:text-[17px]">Price on request</span>}</p>
+                  <button type="button" onClick={() => requestBooking({ serviceId: s.id })} className="btn-primary h-12 min-w-[6rem] px-6 max-[374px]:w-full lg:h-[52px] lg:min-w-[7rem]" aria-label={`Book ${s.name}`}>
                     Book
                   </button>
                 </div>
