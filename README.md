@@ -86,7 +86,7 @@ The database is the source of truth; the website follows the same rules.
 Keep the copy honest:
 
 - No promised milestones, progress, cures or timelines, and no diagnosis on the site.
-- No therapist names, licences, insurance lists, reviews or privacy badges.
+- No therapist names, licenses, insurance lists, reviews or privacy badges.
 - For a child the form asks only for a first name and age, never a diagnosis, school or report.
 - Adults are named as clearly as children in the copy.
 - No reviews, ratings, awards, staff names or statistics you can’t back up.
