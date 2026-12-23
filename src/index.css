@@ -99,7 +99,19 @@ html.dash {
   .skeleton { @apply animate-pulse rounded-[14px] bg-band; }
 
   /* The booking flow. Restyle it here (and in Booking.tsx where the layout itself should change). */
-/* A sheet of paper that lies on another one: a flat, hard-edged shadow, never a blur. */
+  /* The hero as a double-page spread: the fold runs down the middle, through the paper and the water. */
+  .spread { min-height: min(calc(100svh - 72px), 820px); }
+  .fold { @apply pointer-events-none absolute inset-y-0 left-1/2 w-12 -translate-x-1/2; background: linear-gradient(90deg, rgb(var(--ink) / 0.05) 50%, rgb(var(--ink) / 0.1) 50%); }
+
+  /* Sound cards. The letter is sized by its own card, so it fills it at every width. */
+  .sound-card { @apply relative isolate aspect-square overflow-hidden rounded-[20px] text-ink; container-type: inline-size; }
+  .sound-paper { @apply absolute inset-0 -z-10 h-full w-full transition-transform duration-500 ease-out; transform-origin: 50% 50%; }
+  .sound-letter { @apply absolute inset-x-0 top-0 flex h-[78%] items-center justify-center font-display font-medium leading-none; font-size: 66cqw; }
+  .sound-letter.is-pair { font-size: 54cqw; }
+  .sound-word { @apply absolute inset-x-0 bottom-0 pb-[7%] text-center font-display font-medium leading-tight; font-size: clamp(17px, 13cqw, 30px); }
+  .sound-word u { text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+  /* A sheet of paper that lies on another one: a flat, hard-edged shadow, never a blur. */
   .sheet { box-shadow: 0 8px 0 rgb(var(--ink) / 0.1); }
 
   /* The booking sits under the same paper sky as the hero; the footer is the water below it. */
@@ -109,7 +121,7 @@ html.dash {
   .bk-intro { @apply mt-4 text-[17px] text-ink sm:text-[18px]; }
   .bk-card { @apply sheet rounded-[20px] bg-paper p-5 sm:p-8 lg:p-10; }
   .bk-steps { @apply mb-7 grid grid-cols-3 gap-2 sm:mb-9 sm:gap-3; }
-  .bk-step { @apply rounded-[12px] border-b-4 border-line; }
+  .bk-step { @apply border-b-4 border-line; }
   .bk-step.is-current { @apply border-primary; }
   .bk-step-in { @apply flex min-h-[52px] items-center justify-start gap-2 rounded-[10px] px-0.5 pb-2 pt-1 sm:gap-2.5; }
   .bk-step-no { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-tint text-[14px] font-bold text-ink; }
@@ -117,6 +129,8 @@ html.dash {
   .bk-step-no.is-done { @apply bg-ok-soft text-ok-ink; }
   .bk-step-title { @apply text-[28px] sm:text-[34px]; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2; }
+  /* An odd number of sessions: the first one takes the whole row, so no gap is left at the end. */
+  .bk-choices > :first-child:nth-last-child(odd) { @apply sm:col-span-2; }
   .bk-choice { @apply grid min-h-[84px] grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 rounded-[16px] border border-control bg-paper p-4 text-left transition-colors duration-150 hover:border-focus; }
   .bk-radio { @apply mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
   .bk-radio.is-on { @apply border-focus; }

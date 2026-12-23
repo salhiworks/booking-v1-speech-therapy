@@ -14,8 +14,8 @@ interface Sound {
 
 /** Change a sound or its two example words here. Mark the sound in the word with [ ]. */
 const SOUNDS: Sound[] = [
-  { sound: 's', child: '[s]un', adult: '[s]entence', card: 'bg-sunflower', paper: 'fill-paper', turn: 'rotate(74deg) scale(1.04)', shape: 'M104 8 142 14 172 38 186 72 182 108 160 140 126 156 88 154 52 138 28 108 20 72 32 38 62 14Z' },
-  { sound: 'r', child: '[r]ain', adult: '[r]ecipe', card: 'bg-tomato', paper: 'fill-sunflower', turn: 'scaleX(-1)', shape: 'M-10 210V84L24 58 66 44 108 46 148 62 182 92 210 136V210Z' },
+  { sound: 's', child: '[s]un', adult: '[s]entence', card: 'bg-sunflower', paper: 'fill-paper', turn: 'rotate(74deg) scale(1.04)', shape: 'M180.3 81Q182 100 171.6 116.2Q161.2 132.4 146.3 144.9Q131.4 157.4 111.3 161.2Q91.2 165.1 72.6 157.3Q54.1 149.5 39.7 136.5Q25.3 123.6 20.3 105.4Q15.3 87.2 17.9 68.4Q20.5 49.6 34.8 36.2Q49 22.8 66.6 14Q84.3 5.3 104.8 6Q125.3 6.8 141.3 18.5Q157.3 30.3 168 46.1Q178.7 61.9 180.3 81Z' },
+  { sound: 'r', child: '[r]ain', adult: '[r]ecipe', card: 'bg-tomato', paper: 'fill-sunflower', turn: 'scaleX(-1)', shape: 'M-40 240V104C6 54 58 38 104 44S196 84 240 150V240Z' },
   { sound: 'th', child: '[th]umb', adult: '[Th]ursday', card: 'bg-sky', paper: 'fill-paper', turn: 'scaleY(-1) translateY(26%)', shape: 'M10 36 190 18 184 138 20 152Z' },
   { sound: 'k', child: '[k]ite', adult: '[k]itchen', card: 'bg-sunflower', paper: 'fill-tomato', turn: 'rotate(90deg) translate(-9%, 0)', shape: 'M104 -8 192 82 100 172 8 78Z' },
   { sound: 'l', child: '[l]eaf', adult: '[l]ibrary', card: 'bg-tomato', paper: 'fill-sky', turn: 'rotate(90deg) translate(-10%, 0)', shape: 'M58 -10 146 -10 140 210 50 210Z' },

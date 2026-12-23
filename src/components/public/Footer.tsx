@@ -3,6 +3,7 @@ import { useBusinessIdentity } from '@/hooks/useBusiness'
 import { useWeek } from '@/hooks/useWeek'
 import { mapsHref, telHref } from '@/lib/links'
 import { SITE } from '@/config'
+import { AddressLines } from './AddressLines'
 import { PaperBoat, PaperWater } from './PaperScene'
 
 /** The last page: the same water, and the boat further out. Contact, hours and the owner’s sign-in. */
@@ -13,7 +14,7 @@ export function Footer() {
   return (
     <footer className="on-sea relative bg-primary text-on-primary">
       <div className="pointer-events-none absolute inset-x-0 bottom-full h-[17rem] overflow-hidden" aria-hidden="true">
-        <PaperWater className="bottom-[14px] fill-sky-fold" height={70} step={260} swell={24} shift={90} />
+        <PaperWater className="-bottom-px fill-sky-fold" height={92} step={260} swell={24} shift={90} />
         <div className="wrap relative h-full">
           <PaperBoat className="absolute bottom-[-6px] right-8 w-[190px] sm:right-[12%] sm:w-[250px]" />
         </div>
@@ -23,9 +24,9 @@ export function Footer() {
         <p className="max-w-[14em] text-balance break-words font-display text-[40px] font-medium leading-[1.02] sm:text-[60px] lg:text-[76px]">{name || SITE.fallbackName}</p>
         <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-6 text-[17px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,5fr)]">
           {address && (
-            <a href={mapsHref(address)} target="_blank" rel="noreferrer" className={`${link} max-w-[20rem] !items-start break-words pt-2`}>
+            <a href={mapsHref(address)} target="_blank" rel="noreferrer" className={`${link} !items-start break-words pt-2`}>
               <span>
-                {address}
+                <AddressLines address={address} />
                 <span className="sr-only"> (opens Google Maps in a new tab)</span>
               </span>
             </a>

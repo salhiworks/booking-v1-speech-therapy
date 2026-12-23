@@ -28,9 +28,11 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
       <div className="absolute inset-y-0 left-1/2 right-0 hidden bg-sky lg:block" aria-hidden="true" />
 
       <div className="wrap relative z-10 grid grid-cols-1 flex-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center pb-10 pt-9 sm:pb-14 sm:pt-14 lg:pb-[9.5rem] lg:pr-14 lg:pt-10">
-          <h1 id="hero-title" className="text-[clamp(38px,12vw,76px)] leading-[1] tracking-[-0.01em] lg:text-[clamp(60px,5.7vw,84px)]">
-            Speech therapy for children and for adults
+        <div className="flex flex-col justify-center pb-10 pt-9 sm:pb-14 sm:pt-14 lg:pb-[9.5rem] lg:pr-6 lg:pt-10">
+          <h1 id="hero-title" className="text-[clamp(38px,12.6vw,88px)] leading-[1] tracking-[-0.01em] lg:text-[clamp(54px,5.5vw,80px)]">
+            <span className="block">Speech therapy </span>
+            <span className="block">for children </span>
+            <span className="block">and for adults</span>
           </h1>
           <p className="mt-5 max-w-[34rem] text-[17px] leading-[1.5] text-ink-muted sm:text-[20px]">
             {first ? (
@@ -78,7 +80,7 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
 
       {/* One strip of water across both pages; it carries today’s hours and the address. */}
       <div className="on-sea relative z-10 -mt-[62px] text-on-primary lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
-        <PaperWater className="bottom-0 fill-primary" height={200} step={230} swell={26} />
+        <PaperWater className="bottom-0 fill-primary" height={132} step={230} swell={26} />
         <div className="wrap relative flex min-h-[132px] flex-col justify-end gap-x-8 pb-5 pt-12 text-[16px] sm:flex-row sm:flex-wrap sm:items-end sm:justify-start lg:min-h-[124px]">
           {status && <p className="flex min-h-[44px] items-center font-bold">{status}</p>}
           {address && (

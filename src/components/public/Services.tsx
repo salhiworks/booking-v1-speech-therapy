@@ -3,7 +3,7 @@ import { useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
 import { useBookingIntent } from '@/hooks/useBookingIntent'
 import { formatFee } from '@/lib/serviceFacts'
 import { telHref } from '@/lib/links'
-import { AUDIENCE_LABEL, FIT_LABEL, fitOf, splitByAudience, type Audience, type Fit } from '@/lib/audience'
+import { AUDIENCE_LABEL, fitLabel, fitOf, splitByAudience, type Audience, type Fit } from '@/lib/audience'
 import { ServiceName } from '@/components/ServiceName'
 import type { Service } from '@/types/database'
 import { AudienceChoice, SoundCards } from './SoundCards'
@@ -32,7 +32,7 @@ export function Services({ audience, onAudience }: { audience: Audience; onAudie
             <h2 id="services-title" tabIndex={-1} className="text-[clamp(38px,11vw,44px)] outline-none sm:text-[60px] lg:text-[64px]">
               Who is the session for?
             </h2>
-            <p className="mt-3 max-w-[36rem] text-[17px] text-ink-muted sm:text-[18px]">
+            <p className="mt-3 text-balance text-[17px] text-ink-muted sm:text-[18px]">
               The sounds are the same at any age. The words and the sessions change.
             </p>
           </div>
@@ -82,7 +82,7 @@ function Sessions({ title, list, quiet = false }: { title: string; list: Service
           const fit = fitOf(s)
           return (
             <li key={s.id} className="grid grid-cols-[4.75rem_minmax(0,1fr)] overflow-hidden rounded-[20px] border border-line bg-paper sm:grid-cols-[8.5rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1fr)]">
-              <p className={`tnum flex flex-col justify-center pl-4 pt-1 font-display font-medium leading-none sm:pl-6 lg:pl-8 ${EDGE[fit]}`} style={{ clipPath: CUTS[i % CUTS.length] }}>
+              <p className={`tnum flex flex-col justify-center pl-4 font-display font-medium leading-none sm:pl-6 lg:pl-8 ${EDGE[fit]}`} style={{ clipPath: CUTS[i % CUTS.length] }}>
                 <span className="text-[34px] sm:text-[56px]">{s.duration_minutes}</span>
                 <span className="mt-1 text-[16px] sm:text-[20px]">min</span>
               </p>
@@ -94,7 +94,7 @@ function Sessions({ title, list, quiet = false }: { title: string; list: Service
                   {s.description && <p className="mt-2 max-w-[40rem] text-[16px] leading-[1.5] text-ink-muted sm:text-[17px]">{s.description}</p>}
                   <p className="mt-3 flex items-center gap-2 text-[15px] font-semibold">
                     <FitShape fit={fit} className="h-[18px] w-[18px]" />
-                    {FIT_LABEL[fit]}
+                    {fitLabel(s)}
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-5 md:justify-end">

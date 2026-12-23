@@ -22,7 +22,7 @@ export function BeforeYouCome() {
             <h2 id="before-title" className="text-[44px] leading-[1] sm:text-[64px] lg:text-[96px]">
               The first visit
             </h2>
-            <p className="mt-4 max-w-[26rem] text-[17px] sm:text-[20px] sm:leading-[1.5]">Four short pages, so nobody has to guess what happens. There is nothing to prepare.</p>
+            <p className="mt-4 max-w-[26rem] text-[17px] sm:text-[20px] sm:leading-[1.5]">Four short pages, so nobody has to guess what happens.</p>
           </div>
           {/* The photo is tucked behind the book. */}
           <img
@@ -50,6 +50,8 @@ export function BeforeYouCome() {
               <p className={`mt-auto pt-5 font-display text-[22px] font-medium leading-none ${i % 2 ? 'sm:text-right' : ''}`} aria-hidden="true">
                 {i + 1}
               </p>
+              {/* The fold in the middle of the book, between pages 2 and 3. */}
+              {(i === 1 || i === 2) && <span className={`absolute inset-y-0 hidden w-5 bg-ink/[0.045] lg:block ${i === 1 ? 'right-0' : 'left-0'}`} aria-hidden="true" />}
             </li>
           ))}
         </ol>

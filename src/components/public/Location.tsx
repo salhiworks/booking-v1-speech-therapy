@@ -1,5 +1,6 @@
 import { useBusinessIdentity } from '@/hooks/useBusiness'
 import { useWeek } from '@/hooks/useWeek'
+import { AddressLines } from './AddressLines'
 import { mapsHref, telHref } from '@/lib/links'
 import { formatDateKey } from '@/lib/time'
 
@@ -54,15 +55,14 @@ export function Location() {
             )}
           </div>
           {!loading && (address || phone || email) && (
-            <div className="relative flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-[20px] bg-tomato p-6 pt-28 sm:p-8 sm:pt-28 lg:p-10 lg:pt-32">
+            <div className="relative flex min-h-[20rem] flex-col justify-end rounded-[20px] [clip-path:polygon(0_0,calc(100%-6rem)_0,100%_6rem,100%_100%,0_100%)] lg:[clip-path:polygon(0_0,calc(100%-8rem)_0,100%_8rem,100%_100%,0_100%)] bg-tomato p-6 pt-28 sm:p-8 sm:pt-28 lg:p-10 lg:pt-32">
               {/* The folded corner */}
-              <svg viewBox="0 0 100 100" className="absolute -right-px -top-px h-24 w-24 lg:h-32 lg:w-32" aria-hidden="true" focusable="false">
-                <path className="fill-page" d="M0 0H101V101Z" />
+              <svg viewBox="0 0 100 100" className="absolute right-0 top-0 h-24 w-24 lg:h-32 lg:w-32" aria-hidden="true" focusable="false">
                 <path className="fill-tomato-fold" d="M0 0 100 100H18Q6 100 5 88Z" />
               </svg>
               {address && (
                 <>
-                  <p className="text-balance break-words font-display text-[30px] font-medium leading-[1.15] sm:text-[36px] lg:text-[40px]">{address}</p>
+                  <p className="text-balance break-words font-display text-[30px] font-medium leading-[1.15] sm:text-[34px] lg:text-[36px]"><AddressLines address={address} /></p>
                   <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-[44px] items-center self-start font-bold text-ink underline decoration-2 underline-offset-4 hover:no-underline">
                     Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                   </a>

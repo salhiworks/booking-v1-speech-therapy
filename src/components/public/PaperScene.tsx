@@ -12,16 +12,11 @@ export function PaperBoat({ className = '' }: { className?: string }) {
   )
 }
 
-/** A big round of paper, cut by hand with scissors: many short straight snips, never a perfect circle. */
-export function PaperSun({ className = '', style }: { className?: string; style?: React.CSSProperties }) {
-  const points = Array.from({ length: 30 }, (_, i) => {
-    const a = (i / 30) * Math.PI * 2
-    const r = 98 + [1.4, -0.6, 0.8, -1.4, 0.4][i % 5]
-    return `${(100 + r * Math.cos(a)).toFixed(1)},${(100 + r * Math.sin(a)).toFixed(1)}`
-  }).join(' ')
+/** A big round of paper, cut by hand: never a perfect circle. */
+export function PaperSun({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 200 200" className={className} style={style} aria-hidden="true" focusable="false">
-      <polygon points={points} />
+    <svg viewBox="0 0 200 200" className={className} aria-hidden="true" focusable="false">
+      <path d="M197.8 111.4Q196.3 129.8 186.3 145.1Q176.4 160.5 163.4 173.2Q150.5 185.8 133.4 192.8Q116.3 199.7 98.1 197.7Q79.8 195.7 62.9 189.4Q45.9 183.1 33.6 169.9Q21.3 156.7 11.9 141Q2.5 125.4 2.8 107.1Q3.2 88.8 7.6 71.2Q11.9 53.6 22.8 38.7Q33.7 23.8 50.2 15.9Q66.8 8 84.5 4.4Q102.3 0.8 119.7 5.6Q137.1 10.4 153.3 18.7Q169.6 27.1 178.9 42.8Q188.2 58.6 193.8 75.8Q199.4 93.1 197.8 111.4Z" />
     </svg>
   )
 }

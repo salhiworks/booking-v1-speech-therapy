@@ -6,7 +6,7 @@ export type Audience = 'child' | 'adult'
 export type Fit = Audience | 'both'
 
 export const AUDIENCE_LABEL: Record<Audience, string> = { child: 'a child', adult: 'an adult' }
-export const FIT_LABEL: Record<Fit, string> = { child: 'For a child', adult: 'For an adult', both: 'For a child or an adult' }
+const FIT_LABEL: Record<Fit, string> = { child: 'For a child', adult: 'For an adult', both: 'For a child or an adult' }
 
 const CHILD = /\b(child|children|kids?|toddlers?|teens?|teenagers?|parents?)\b/i
 const ADULT = /\badults?\b/i
@@ -22,9 +22,18 @@ export function fitOf(service: Pick<Service, 'name'>): Fit {
   return child ? 'child' : 'adult'
 }
 
-/** The sessions that fit, then the rest. Every session is in exactly one of the two lists. */
+/** Who a session is for, in words. A session named for parents says so. */
+export function fitLabel(service: Pick<Service, 'name'>): string {
+  const fit = fitOf(service)
+  return fit === 'child' && /\bparents?\b/i.test(service.name) ? 'For a parent or guardian' : FIT_LABEL[fit]
+}
+
+/**
+ * The sessions that fit (the ones for everyone first), then the rest. Every session is in exactly one of the
+ * two lists, and the owner’s order is kept inside each group.
+ */
 export function splitByAudience(services: Service[], audience: Audience) {
-  const fits = services.filter((s) => fitOf(s) === 'both' || fitOf(s) === audience)
+  const fits = [...services.filter((s) => fitOf(s) === 'both'), ...services.filter((s) => fitOf(s) === audience)]
   return { fits, others: services.filter((s) => !fits.includes(s)) }
 }
 
