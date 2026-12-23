@@ -27,7 +27,7 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
       {/* The right-hand page */}
       <div className="absolute inset-y-0 left-1/2 right-0 hidden bg-sky lg:block" aria-hidden="true" />
 
-      <div className="wrap relative z-10 grid flex-1 lg:grid-cols-2">
+      <div className="wrap relative z-10 grid grid-cols-1 flex-1 lg:grid-cols-2">
         <div className="flex flex-col justify-center pb-10 pt-9 sm:pb-14 sm:pt-14 lg:pb-[9.5rem] lg:pr-14 lg:pt-10">
           <h1 id="hero-title" className="text-[clamp(38px,12vw,76px)] leading-[1] tracking-[-0.01em] lg:text-[clamp(60px,5.7vw,84px)]">
             Speech therapy for children and for adults

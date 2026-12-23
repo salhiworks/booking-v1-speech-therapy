@@ -17,7 +17,7 @@ export function BeforeYouCome() {
   return (
     <section id="before" aria-labelledby="before-title" className="scroll-mt-[72px] bg-sunflower">
       <div className="wrap py-16 sm:py-20 lg:py-28">
-        <div className="grid items-end gap-x-10 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-end gap-x-10 md:grid-cols-2">
           <div className="md:pb-20 lg:pb-28">
             <h2 id="before-title" className="text-[44px] leading-[1] sm:text-[64px] lg:text-[96px]">
               The first visit
@@ -38,7 +38,7 @@ export function BeforeYouCome() {
           />
         </div>
 
-        <ol className="sheet relative grid rounded-[20px] bg-paper sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="sheet relative grid grid-cols-1 rounded-[20px] bg-paper sm:grid-cols-2 lg:grid-cols-4">
           {PAGES.map((p, i) => (
             <li
               key={p.title}
@@ -54,7 +54,7 @@ export function BeforeYouCome() {
           ))}
         </ol>
 
-        <dl className="mt-12 grid gap-x-10 gap-y-7 md:grid-cols-2 lg:mt-16">
+        <dl className="mt-12 grid grid-cols-1 gap-x-10 gap-y-7 md:grid-cols-2 lg:mt-16">
           {NOTES.map((n) => (
             <div key={n.title}>
               <dt className="font-display text-[22px] font-medium leading-tight sm:text-[24px]">{n.title}</dt>

@@ -21,7 +21,7 @@ export function Footer() {
       </div>
       <div className="wrap pb-8 pt-10 lg:pt-14">
         <p className="max-w-[14em] text-balance break-words font-display text-[40px] font-medium leading-[1.02] sm:text-[60px] lg:text-[76px]">{name || SITE.fallbackName}</p>
-        <div className="mt-10 grid gap-x-10 gap-y-6 text-[17px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,5fr)]">
+        <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-6 text-[17px] sm:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,5fr)]">
           {address && (
             <a href={mapsHref(address)} target="_blank" rel="noreferrer" className={`${link} max-w-[20rem] !items-start break-words pt-2`}>
               <span>

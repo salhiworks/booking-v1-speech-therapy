@@ -86,7 +86,7 @@ function Sessions({ title, list, quiet = false }: { title: string; list: Service
                 <span className="text-[34px] sm:text-[56px]">{s.duration_minutes}</span>
                 <span className="mt-1 text-[16px] sm:text-[20px]">min</span>
               </p>
-              <div className="grid gap-x-8 gap-y-4 p-5 pl-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:px-8 lg:py-7">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-4 p-5 pl-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:px-8 lg:py-7">
                 <div className="min-w-0">
                   <h4 className="break-words text-[23px] sm:text-[28px]">
                     <ServiceName name={s.name} />
