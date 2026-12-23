@@ -1,0 +1,47 @@
+import { useEffect, useState } from 'react'
+import { BusinessProvider, useBusinessIdentity } from '@/hooks/useBusiness'
+import { BookingIntentProvider } from '@/hooks/useBookingIntent'
+import { SiteHeader } from '@/components/public/SiteHeader'
+import { Hero } from '@/components/public/Hero'
+import { Services } from '@/components/public/Services'
+import { BeforeYouCome } from '@/components/public/BeforeYouCome'
+import { Location } from '@/components/public/Location'
+import { Booking } from '@/components/public/Booking'
+import { Footer } from '@/components/public/Footer'
+import { SITE } from '@/config'
+import type { Audience } from '@/lib/audience'
+
+function DocumentTitle() {
+  const { name } = useBusinessIdentity()
+  useEffect(() => {
+    document.title = `${name || SITE.fallbackName} — Book a session`
+  }, [name])
+  return null
+}
+
+export default function Home() {
+  // Who the session is for: chosen in the hero or above the sound cards, shared by both.
+  const [audience, setAudience] = useState<Audience>('child')
+  return (
+    <BusinessProvider>
+      <BookingIntentProvider>
+        <DocumentTitle />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-[12px] focus:bg-paper focus:px-4 focus:py-2 focus:text-ink focus:shadow-lift"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Hero onAudience={setAudience} />
+          <Services audience={audience} onAudience={setAudience} />
+          <BeforeYouCome />
+          <Location />
+          <Booking />
+        </main>
+        <Footer />
+      </BookingIntentProvider>
+    </BusinessProvider>
+  )
+}

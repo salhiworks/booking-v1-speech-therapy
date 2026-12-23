@@ -1,0 +1,96 @@
+import { useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
+import { firstStep, type Audience } from '@/lib/audience'
+import { todayStatus } from '@/lib/openStatus'
+import { mapsHref } from '@/lib/links'
+import { scrollThenFocus } from '@/lib/scrollFocus'
+import { formatFee } from '@/lib/serviceFacts'
+import { PaperBoat, PaperSun, PaperWater } from './PaperScene'
+
+/** A double-page spread: the words on the left page, a paper boat on the right one, one strip of water across both. */
+export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
+  const { hours, blocked, timeZone, services } = useBusiness()
+  const { address } = useBusinessIdentity()
+  const status = todayStatus(hours, blocked, timeZone)
+  const first = firstStep(services)
+  const fee = first ? formatFee(first.price) : null
+
+  const show = (a: Audience) => (e: React.MouseEvent) => {
+    onAudience(a)
+    const section = document.getElementById('services')
+    if (!section) return
+    e.preventDefault()
+    scrollThenFocus(section, document.getElementById('services-title'))
+  }
+
+  return (
+    <section id="top" aria-labelledby="hero-title" className="spread relative flex scroll-mt-24 flex-col overflow-hidden">
+      {/* The right-hand page */}
+      <div className="absolute inset-y-0 left-1/2 right-0 hidden bg-sky lg:block" aria-hidden="true" />
+
+      <div className="wrap relative z-10 grid flex-1 lg:grid-cols-2">
+        <div className="flex flex-col justify-center pb-10 pt-9 sm:pb-14 sm:pt-14 lg:pb-[9.5rem] lg:pr-14 lg:pt-10">
+          <h1 id="hero-title" className="text-[clamp(38px,12vw,76px)] leading-[1] tracking-[-0.01em] lg:text-[clamp(60px,5.7vw,84px)]">
+            Speech therapy for children and for adults
+          </h1>
+          <p className="mt-5 max-w-[34rem] text-[17px] leading-[1.5] text-ink-muted sm:text-[20px]">
+            {first ? (
+              <>
+                Book a session online. Not sure which one? Start with {first.name}: {first.duration_minutes} min
+                {fee ? `, ${fee.charAt(0) === 'N' ? 'no charge' : fee}` : ''}.
+              </>
+            ) : (
+              'See each session with its length and price, then ask for a time online.'
+            )}
+          </p>
+          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center">
+            <a
+              href="#book"
+              onClick={(e) => {
+                const book = document.getElementById('book')
+                if (!book) return
+                e.preventDefault()
+                scrollThenFocus(book, document.getElementById('book-title'))
+              }}
+              className="btn-primary h-14 px-8 text-[18px]"
+            >
+              Book a session
+            </a>
+            <p className="text-[16px] text-ink-muted">
+              Sessions{' '}
+              <a href="#services" onClick={show('child')} className="link inline-flex min-h-[44px] items-center">
+                for a child
+              </a>{' '}
+              or{' '}
+              <a href="#services" onClick={show('adult')} className="link inline-flex min-h-[44px] items-center">
+                for an adult
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* The picture */}
+      <div className="relative h-[300px] bg-sky sm:h-[440px] lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-0 lg:h-auto lg:bg-transparent" aria-hidden="true">
+        <PaperSun className="absolute bottom-[60px] left-1/2 w-[290px] -translate-x-[68%] fill-sunflower sm:bottom-[70px] sm:w-[430px] lg:bottom-[60px] lg:left-[47%] lg:w-[min(80%,66svh,600px)] lg:-translate-x-1/2" />
+        <PaperWater className="bottom-[70px] fill-sky-fold lg:bottom-[104px]" height={80} step={260} swell={24} shift={90} />
+        <PaperBoat className="absolute bottom-[34px] left-1/2 w-[270px] -translate-x-[42%] sm:bottom-[38px] sm:w-[430px] lg:bottom-[62px] lg:left-[55%] lg:w-[min(72%,60svh,560px)] lg:-translate-x-1/2" />
+      </div>
+
+      {/* One strip of water across both pages; it carries today’s hours and the address. */}
+      <div className="on-sea relative z-10 -mt-[62px] text-on-primary lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
+        <PaperWater className="bottom-0 fill-primary" height={200} step={230} swell={26} />
+        <div className="wrap relative flex min-h-[132px] flex-col justify-end gap-x-8 pb-5 pt-12 text-[16px] sm:flex-row sm:flex-wrap sm:items-end sm:justify-start lg:min-h-[124px]">
+          {status && <p className="flex min-h-[44px] items-center font-bold">{status}</p>}
+          {address && (
+            <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center underline decoration-on-primary/50 underline-offset-4 hover:decoration-on-primary">
+              {address}
+              <span className="sr-only"> (opens Google Maps in a new tab)</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div className="fold z-20 hidden lg:block" aria-hidden="true" />
+    </section>
+  )
+}
