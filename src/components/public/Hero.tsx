@@ -83,13 +83,13 @@ export function Hero({ onAudience }: { onAudience: (a: Audience) => void }) {
         <PaperWater className="top-0 fill-primary" height={40} step={230} swell={26} />
         <div className="absolute inset-x-0 bottom-0 top-[38px] bg-primary" aria-hidden="true" />
         <div className="wrap relative flex min-h-[132px] flex-col justify-end gap-x-10 pb-5 pt-14 text-[16px] sm:flex-row sm:flex-wrap sm:items-end sm:justify-start lg:grid lg:grid-cols-2 lg:gap-0">
-          <p className="flex min-h-[44px] items-center font-bold">{status}</p>
+          <p className="flex min-h-[44px] items-center font-bold"><span className="text-balance">{status}</span></p>
           {address && (
             <a
               href={mapsHref(address)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[44px] items-center self-start underline decoration-on-primary/60 sm:self-auto underline-offset-4 hover:decoration-on-primary lg:ml-14 lg:justify-self-start"
+              className="inline-flex min-h-[44px] items-center self-start text-balance underline decoration-on-primary/60 sm:self-auto underline-offset-4 hover:decoration-on-primary lg:ml-14 lg:justify-self-start"
             >
               {address}
               <span className="sr-only"> (opens Google Maps in a new tab)</span>

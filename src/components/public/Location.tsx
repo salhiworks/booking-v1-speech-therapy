@@ -76,7 +76,7 @@ export function Location() {
                     </a>
                   )}
                   {email && (
-                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all underline-offset-4 hover:underline">
+                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center underline-offset-4 [overflow-wrap:anywhere] max-[359px]:text-[15px] hover:underline">
                       {email}
                     </a>
                   )}

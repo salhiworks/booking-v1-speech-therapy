@@ -123,8 +123,8 @@ html.dash {
   .bk-steps { @apply mb-7 grid grid-cols-3 gap-2 sm:mb-9 sm:gap-3; }
   .bk-step { @apply border-b-4 border-line; }
   .bk-step.is-current { @apply border-primary; }
-  .bk-step-in { @apply flex min-h-[52px] items-center justify-start gap-2 rounded-[10px] px-0.5 pb-2 pt-1 sm:gap-2.5; }
-  .bk-step-no { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-tint text-[14px] font-bold text-ink; }
+  .bk-step-in { @apply flex min-h-[52px] items-center justify-start gap-2 rounded-[10px] px-0.5 pb-2 pt-1 max-[359px]:gap-1 max-[359px]:px-0 max-[359px]:text-[13px] sm:gap-2.5; }
+  .bk-step-no { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-tint text-[14px] font-bold text-ink max-[359px]:h-6 max-[359px]:w-6; }
   .bk-step.is-current .bk-step-no { @apply bg-primary text-on-primary; }
   .bk-step-no.is-done { @apply bg-ok-soft text-ok-ink; }
   .bk-step-title { @apply text-balance text-[28px] sm:text-[34px]; }

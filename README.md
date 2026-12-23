@@ -123,7 +123,9 @@ values. Add both environment variables in your hosting settings and redeploy.
 All photos are used under the [Unsplash License](https://unsplash.com/license) (free for commercial
 use). Thank you to the photographers:
 
-- The first visit: [Jason Leung](https://unsplash.com/photos/a-pile-of-colorful-wooden-letters-and-numbers-JANa2SLkx2s)
+- “The first visit”: [Jason Leung](https://unsplash.com/photos/a-pile-of-colorful-wooden-letters-and-numbers-JANa2SLkx2s)
+
+The paper boat, the sound cards and the social image are drawn in code, not photographed.
 
 People in the photos, if any, are not staff or clients of any business using this template.
 Replace the photos with your own whenever you can.
